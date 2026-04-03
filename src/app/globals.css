@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0e0e0f;
+  /* Typography scale (Figma): use via Tailwind arbitrary classes or components */
+  --leading-heading-tight: 110%;
+  --leading-h5: 120%;
+  --leading-h6: 132%;
+  --leading-body: 160%;
+  --leading-body-medium: 130%;
+  --leading-button-lg: 20px;
+  --leading-button-sm: 18px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: #a480d8;
+  --color-secondary: #4b8dc9;
+  --color-primary-light: #f1edfa;
+  --color-challenge-card: #e9e3f7;
+  --color-accent: #f4ba38;
+  --color-accent-light: #fcf0c9;
+  --color-surface-light: #f8f7fc;
+  --color-grey: #999999;
+  --color-black: #232323;
+  --color-dark: #0e0e0f;
+  --color-dark-80: #3e3e3f;
+  --font-manrope: var(--font-manrope);
+  --font-sans: var(--font-manrope);
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide SSR banner before hydration when localStorage already has a choice (head script sets class). */
+html.netseeds-cookie-consent-stored #netseeds-cookie-consent-root {
+  display: none !important;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), Arial, Helvetica, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-scroll {
+    animation: none;
+  }
+
+  .hero-globe-drift,
+  .hero-icon-float-bag,
+  .hero-icon-float-collab,
+  .hero-icon-enter-bag,
+  .hero-icon-enter-collab {
+    animation: none !important;
+  }
+
+  .hero-icon-enter-bag,
+  .hero-icon-enter-collab {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Hero — keyframes (names distinct from class names to avoid parser quirks) */
+@keyframes hero-globe-motion {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.04);
+  }
+}
+
+@keyframes hero-bag-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-36px, 20px, 0) scale(0.82) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes hero-collab-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(36px, 20px, 0) scale(0.82) rotate(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes hero-bag-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, -18px, 0);
+  }
+}
+
+@keyframes hero-collab-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-12px, -16px, 0);
+  }
+}
+
+@layer utilities {
+  .animate-marquee-scroll {
+    animation: marquee-scroll 38s linear infinite;
+  }
+
+  .mask-marquee-edges {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+}
+
+/*
+ * Hero motion: keep OUTSIDE @layer utilities — Tailwind v4 can omit custom
+ * utilities from that layer in some builds; these must always ship.
+ */
+.hero-globe-drift {
+  animation: hero-globe-motion 16s ease-in-out infinite;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.hero-icon-float-bag {
+  animation: hero-bag-float 3.2s ease-in-out infinite;
+  animation-delay: 0.65s;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.hero-icon-float-collab {
+  animation: hero-collab-float 3.8s ease-in-out infinite;
+  animation-delay: 0.95s;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.hero-icon-enter-bag {
+  display: inline-flex;
+  animation: hero-bag-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.hero-icon-enter-collab {
+  display: inline-flex;
+  animation: hero-collab-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.15s;
+  will-change: transform, opacity;
+}
