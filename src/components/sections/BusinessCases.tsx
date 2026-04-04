@@ -30,7 +30,7 @@ const businessCases: BusinessCaseItem[] = [
     categoryLabel: "Incubated",
     title: "Netseeds for schools",
     imageSrc: "/assets/netseedForSchool.png",
-    href: "https://www.notion.so/2875c24ed0df806d9227d58d2e3f095e?v=2875c24ed0df805d97d8000c876f596f&p=31f5c24ed0df80e882efe78b8737b765&pm=s",
+    href: "https://bejewled-yarn-53f.notion.site/NetSeeds-for-Schools-31f5c24ed0df80e882efe78b8737b765",
   },
   {
     id: "acadexa",
@@ -38,7 +38,7 @@ const businessCases: BusinessCaseItem[] = [
     categoryLabel: "Incubated",
     title: "Acadexa",
     imageSrc: "/assets/acadexa.png",
-    href: "https://www.notion.so/2875c24ed0df806d9227d58d2e3f095e?v=2875c24ed0df805d97d8000c876f596f&p=31f5c24ed0df80e882efe78b8737b765&pm=s",
+    href: "https://bejewled-yarn-53f.notion.site/AcadeXa-31f5c24ed0df809a9645cc6bdf337d7b",
   },
   {
     id: "fashion-project",
